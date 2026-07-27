@@ -12,3 +12,6 @@ Thumbs.db
 .vscode/*.local.json
 
 *.tsbuildinfo
+
+# Prisma generated client and native engine
+packages/database/generated/

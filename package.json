@@ -1,15 +1,17 @@
 {
-  "name": "armor-x-platform",
-  "version": "0.1.0",
-  "private": true,
-  "packageManager": "pnpm@10.14.0",
-  "scripts": {
-    "dev": "pnpm --filter @armor-x/web dev",
-    "build": "pnpm --filter @armor-x/web build",
-    "lint": "pnpm --filter @armor-x/web lint",
-    "test": "pnpm --filter @armor-x/web test",
-    "test:run": "pnpm --filter @armor-x/web test:run",
-    "typecheck": "pnpm --filter @armor-x/web typecheck",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test:run && pnpm build"
-  }
+    "name":  "armor-x-platform",
+    "version":  "0.1.0",
+    "private":  true,
+    "packageManager":  "pnpm@10.14.0",
+    "scripts":  {
+                    "dev":  "pnpm --filter @armor-x/web dev",
+                    "lint":  "pnpm --filter @armor-x/web lint",
+                    "typecheck":  "pnpm --filter @armor-x/web typecheck \u0026\u0026 pnpm --filter @armor-x/database typecheck",
+                    "test:run":  "pnpm --filter @armor-x/web test:run \u0026\u0026 pnpm --filter @armor-x/database test",
+                    "build":  "pnpm --filter @armor-x/web build",
+                    "db:validate":  "pnpm --filter @armor-x/database db:validate",
+                    "db:status":  "pnpm --filter @armor-x/database db:status",
+                    "verify":  "pnpm lint \u0026\u0026 pnpm db:validate \u0026\u0026 pnpm db:generate \u0026\u0026 pnpm db:status \u0026\u0026 pnpm typecheck \u0026\u0026 pnpm test:run \u0026\u0026 pnpm build",
+                    "db:generate":  "pnpm --filter @armor-x/database db:generate"
+                }
 }

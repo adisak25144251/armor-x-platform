@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SYSTEM_ADMIN
+  FLEET_MANAGER
+  WAREHOUSE_OFFICER
+  MAINTENANCE_OFFICER
+  COMMAND_VIEWER
+  AUDITOR
+}
+
+enum VehicleStatus {
+  READY
+  LIMITED
+  IN_MAINTENANCE
+  WAITING_FOR_PARTS
+  OUT_OF_SERVICE
+}
+
+model OrganizationUnit {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent   OrganizationUnit?  @relation("OrganizationHierarchy", fields: [parentId], references: [id])
+  children OrganizationUnit[] @relation("OrganizationHierarchy")
+  users    User[]
+  vehicles Vehicle[]
+  audits   AuditEvent[]
+
+  @@index([parentId])
+  @@map("organization_units")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  name               String
+  role               Role
+  organizationUnitId String
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  organizationUnit OrganizationUnit @relation(fields: [organizationUnitId], references: [id])
+  audits           AuditEvent[]
+
+  @@index([organizationUnitId])
+  @@index([role])
+  @@map("users")
+}
+
+model VehicleModel {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  manufacturer String?
+  category     String?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  vehicles Vehicle[]
+
+  @@map("vehicle_models")
+}
+
+model Vehicle {
+  id                 String        @id @default(cuid())
+  registrationNumber String        @unique
+  chassisNumber      String?       @unique
+  engineNumber       String?       @unique
+  vehicleModelId     String
+  organizationUnitId String
+  status             VehicleStatus @default(READY)
+  acquisitionDate    DateTime?
+  acquisitionPrice   Decimal?      @db.Decimal(15, 2)
+  odometerKm         Int           @default(0)
+  engineHours        Int           @default(0)
+  active             Boolean       @default(true)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  vehicleModel     VehicleModel     @relation(fields: [vehicleModelId], references: [id])
+  organizationUnit OrganizationUnit @relation(fields: [organizationUnitId], references: [id])
+
+  @@index([vehicleModelId])
+  @@index([organizationUnitId])
+  @@index([status])
+  @@map("vehicles")
+}
+
+model AuditEvent {
+  id                 String   @id @default(cuid())
+  actorUserId        String?
+  action             String
+  entityType         String
+  entityId           String
+  organizationUnitId String?
+  metadata           Json?
+  occurredAt         DateTime @default(now())
+
+  actor            User?             @relation(fields: [actorUserId], references: [id])
+  organizationUnit OrganizationUnit? @relation(fields: [organizationUnitId], references: [id])
+
+  @@index([actorUserId])
+  @@index([organizationUnitId])
+  @@index([entityType, entityId])
+  @@index([occurredAt])
+  @@map("audit_events")
+}
