@@ -1,0 +1,22 @@
+﻿services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: armor-x-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: armor_x
+      POSTGRES_USER: armor_x
+      POSTGRES_PASSWORD: armor_x_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - armor_x_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U armor_x -d armor_x"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  armor_x_postgres_data:
