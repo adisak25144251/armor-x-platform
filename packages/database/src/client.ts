@@ -1,4 +1,4 @@
-import { PrismaClient } from "../generated/client/client.js";
+import { PrismaClient } from "../generated/client/client";
 
 const globalForPrisma = globalThis as unknown as {
   armorXPrisma?: PrismaClient;

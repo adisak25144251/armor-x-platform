@@ -6,8 +6,8 @@
     "scripts":  {
                     "dev":  "pnpm --filter @armor-x/web dev",
                     "lint":  "pnpm --filter @armor-x/web lint",
-                    "typecheck":  "pnpm --filter @armor-x/web typecheck \u0026\u0026 pnpm --filter @armor-x/database typecheck",
-                    "test:run":  "pnpm --filter @armor-x/web test:run \u0026\u0026 pnpm --filter @armor-x/database test",
+                    "typecheck":  "pnpm --filter @armor-x/web typecheck \u0026\u0026 pnpm --filter @armor-x/database typecheck \u0026\u0026 pnpm --filter @armor-x/auth typecheck",
+                    "test:run":  "pnpm --filter @armor-x/web test:run \u0026\u0026 pnpm --filter @armor-x/database test \u0026\u0026 pnpm --filter @armor-x/auth test",
                     "build":  "pnpm --filter @armor-x/web build",
                     "db:validate":  "pnpm --filter @armor-x/database db:validate",
                     "db:status":  "pnpm --filter @armor-x/database db:status",

@@ -1,25 +1,17 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import HomePage from "./page";
+const redirectMock = vi.fn();
+
+vi.mock("next/navigation", () => ({
+  redirect: redirectMock,
+}));
 
 describe("HomePage", () => {
-  it("renders the ARMOR-X product name", () => {
-    render(<HomePage />);
+  it("redirects the root route to the dashboard", async () => {
+    const { default: HomePage } = await import("./page");
 
-    expect(
-      screen.getByRole("heading", { name: /ARMOR-X/i }),
-    ).toBeInTheDocument();
-  });
+    HomePage();
 
-  it("lists the four MVP foundation modules", () => {
-    render(<HomePage />);
-
-    expect(screen.getByText("Fleet Dashboard")).toBeInTheDocument();
-    expect(screen.getByText("Vehicle Registry")).toBeInTheDocument();
-    expect(screen.getByText("3D Digital Twin")).toBeInTheDocument();
-    expect(
-      screen.getByText("Spare Parts & Inventory"),
-    ).toBeInTheDocument();
+    expect(redirectMock).toHaveBeenCalledWith("/dashboard");
   });
 });

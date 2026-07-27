@@ -1,2 +1,4 @@
-export { db } from "./client.js";
-export * from "../generated/client/client.js";
+import "server-only";
+
+export { db } from "./client";
+export * from "../generated/client/client";

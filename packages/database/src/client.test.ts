@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { db } from "./client.js";
+import { db } from "./client";
 
 describe("ARMOR-X database connection", () => {
   afterAll(async () => {
