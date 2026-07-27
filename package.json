@@ -1,0 +1,15 @@
+{
+  "name": "armor-x-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --filter @armor-x/web dev",
+    "build": "pnpm --filter @armor-x/web build",
+    "lint": "pnpm --filter @armor-x/web lint",
+    "test": "pnpm --filter @armor-x/web test",
+    "test:run": "pnpm --filter @armor-x/web test:run",
+    "typecheck": "pnpm --filter @armor-x/web typecheck",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test:run && pnpm build"
+  }
+}
